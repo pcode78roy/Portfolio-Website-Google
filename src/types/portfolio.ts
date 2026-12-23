@@ -1,85 +1,115 @@
-export type ProjectCategory = 'Engineering' | 'Product' | 'Experiments';
+export type ProjectCategory =
+  | 'M&A Analysis'
+  | 'PE Memo'
+  | 'Financial Modelling'
+  | 'Valuation'
+  | 'Business Analysis';
 
-export type ProjectPlateVariant = 'grid' | 'optics' | 'notes' | 'schedule';
+export type ExhibitVariant =
+  | 'lbo-matrix'
+  | 'football-field'
+  | 'margin-bridge';
 
-export interface ProjectOutcome {
+export interface MetricPair {
   label: string;
   value: string;
 }
 
-export interface Project {
+export interface TableRow {
+  metric: string;
+  base: string;
+  note: string;
+}
+
+export interface PortfolioProject {
   id: string;
   title: string;
   subtitle: string;
   category: ProjectCategory;
   year: string;
-  role: string;
-  stack: string;
+  sector: string;
+  methodology: string;
   imageUrl?: string;
   imageAlt?: string;
-  plateVariant?: ProjectPlateVariant;
+  exhibitVariant?: ExhibitVariant;
   featured?: boolean;
+  sampleLabel?: string;
   summary: string;
-  challenge: string;
-  approach: string;
-  outcomes: ProjectOutcome[];
-  liveUrl?: string;
-  repoUrl?: string;
+  thesis: string;
+  methodologyDetails: string;
+  keyMetrics: MetricPair[];
+  assumptionsTable: TableRow[];
+  takeaways: string[];
+  documentUrl?: string;
+  modelUrl?: string;
 }
 
-export interface MetricItem {
-  value: string;
-  label: string;
-}
+export type InsightTopic =
+  | 'M&A Breakdowns'
+  | 'Investment Research'
+  | 'Business Analysis'
+  | 'Corporate Finance';
 
-export interface CapabilityItem {
-  index: string;
+export interface InsightArticle {
+  id: string;
   title: string;
-  description: string;
+  topic: InsightTopic;
+  date: string;
+  readTime: string;
+  excerpt: string;
+  body: string[];
+  substackUrl?: string;
+}
+
+export interface EducationItem {
+  id: string;
+  degree: string;
+  institution: string;
+  period: string;
+  highlight: string;
 }
 
 export interface ExperienceItem {
   id: string;
   period: string;
   role: string;
-  organization: string;
-  summary: string;
-}
-
-export interface WritingNote {
-  id: string;
-  title: string;
-  topic: string;
-  date: string;
-  readTime: string;
-  excerpt: string;
-  body: string[];
-}
-
-export interface SocialLink {
-  id: string;
-  label: string;
-  url: string;
-}
-
-export interface PortfolioData {
-  name: string;
-  kicker: string;
-  heroHeadline: string;
-  heroLead: string;
-  heroImageUrl: string;
-  heroImageAlt: string;
-  aboutImageUrl: string;
-  aboutImageAlt: string;
-  aboutQuote: string;
-  aboutParagraphs: string[];
-  email: string;
+  company: string;
   location: string;
-  availabilityNote: string;
-  metrics: MetricItem[];
-  capabilities: CapabilityItem[];
-  projects: Project[];
+  summary: string;
+  highlights: string[];
+}
+
+export interface InterestArea {
+  index: string;
+  title: string;
+  description: string;
+}
+
+export interface SubstackConfig {
+  publicationName: string;
+  handle: string;
+  url: string;
+  tagline: string;
+}
+
+export interface SiteData {
+  name: string;
+  roleLine: string;
+  headline: string;
+  shortBio: string;
+  profileImageUrl: string;
+  profileImageAlt: string;
+  insightsCoverUrl: string;
+  email: string;
+  linkedinUrl: string;
+  location: string;
+  availability: string;
+  disclaimer: string;
+  aboutIntro: string;
+  education: EducationItem[];
   experience: ExperienceItem[];
-  writing: WritingNote[];
-  socials: SocialLink[];
+  interests: InterestArea[];
+  projects: PortfolioProject[];
+  insights: InsightArticle[];
+  substack: SubstackConfig;
 }

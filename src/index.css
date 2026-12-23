@@ -1,17 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Fraunces", ui-serif, Georgia, serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy: #0b192c;
+  --color-navy-deep: #07111e;
+  --color-navy-soft: #142842;
+  --color-gold: #a68236;
+  --color-gold-light: #c8a85c;
+  --color-charcoal: #1c2127;
+  --color-slate-muted: #525c68;
+  --color-hairline: #e1e5eb;
+  --color-canvas: #f7f8fa;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #f6f7f8;
-    color: #111315;
+    background-color: #f7f8fa;
+    color: #1c2127;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -24,7 +34,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #1d4ed8;
+    outline: 2px solid #a68236;
     outline-offset: 2px;
   }
 }
@@ -33,27 +43,23 @@
   text-wrap: balance;
 }
 
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0);
+@keyframes subtle-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
-  100% {
-    transform: translateX(-50%);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.editorial-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 38s linear infinite;
-}
-
-.editorial-marquee:hover .editorial-marquee-track {
-  animation-play-state: paused;
+.animate-subtle-rise {
+  animation: subtle-rise 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .editorial-marquee-track {
+  .animate-subtle-rise {
     animation: none;
   }
   html {

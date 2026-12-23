@@ -7,36 +7,36 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-  { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Writing', href: '#writing' },
+  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Insights', href: '#insights' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export function Header({ name, onContactClick }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E2E5E9] bg-[#F6F7F8]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#E1E5EB] bg-white/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-6 md:px-10">
         {/* Zone 1: Single-line brand wordmark */}
         <a
-          href="#top"
-          className="font-display text-lg font-semibold tracking-tight text-[#111315] whitespace-nowrap shrink-0 transition-colors hover:text-[#1D4ED8]"
+          href="#home"
+          className="font-display text-[17px] font-semibold tracking-[-0.02em] text-[#0B192C] whitespace-nowrap shrink-0 transition-colors hover:text-[#A68236]"
         >
           {name}
         </a>
 
-        {/* Zone 2: Concise single-line navigation links */}
+        {/* Zone 2: 4 concise single-line nav links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 text-sm font-medium text-[#525860] md:flex"
+          className="hidden items-center gap-8 text-sm font-medium text-[#525C68] md:flex"
         >
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap shrink-0 underline-offset-8 transition-colors duration-150 hover:text-[#111315] hover:underline"
+              className="whitespace-nowrap shrink-0 decoration-[#A68236] decoration-[1.5px] underline-offset-8 transition-colors duration-150 hover:text-[#0B192C] hover:underline"
             >
               {item.label}
             </a>
@@ -48,7 +48,7 @@ export function Header({ name, onContactClick }: HeaderProps) {
           <button
             type="button"
             onClick={onContactClick}
-            className="hidden rounded-lg bg-[#111315] px-4 py-2 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#1D4ED8] md:inline-flex"
+            className="hidden rounded-md bg-[#0B192C] px-4 py-2 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#142842] md:inline-flex"
           >
             Get in touch
           </button>
@@ -58,7 +58,7 @@ export function Header({ name, onContactClick }: HeaderProps) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#D8DCE2] bg-white text-[#111315] transition-colors hover:bg-[#ECEEF1] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#D4DAE3] bg-white text-[#0B192C] transition-colors hover:bg-[#F7F8FA] md:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -66,14 +66,14 @@ export function Header({ name, onContactClick }: HeaderProps) {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-[#E2E5E9] bg-[#F6F7F8] px-6 py-4 md:hidden">
+        <div className="border-t border-[#E1E5EB] bg-white px-6 py-4 md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center rounded-lg px-2 text-base font-medium text-[#111315] transition-colors hover:bg-[#ECEEF1]"
+                className="flex min-h-[44px] items-center rounded-md px-2 text-base font-medium text-[#1C2127] transition-colors hover:bg-[#F7F8FA]"
               >
                 {item.label}
               </a>
@@ -84,7 +84,7 @@ export function Header({ name, onContactClick }: HeaderProps) {
                 setMenuOpen(false);
                 onContactClick();
               }}
-              className="mt-2 flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#111315] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8]"
+              className="mt-2 flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0B192C] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#142842]"
             >
               Get in touch
             </button>
